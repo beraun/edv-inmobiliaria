@@ -114,6 +114,36 @@ section{padding:clamp(64px,10vh,120px) clamp(16px,4vw,44px)}
 .g-item .badge{position:absolute;top:10px;left:10px;background:rgba(22,22,22,.78);color:var(--amarillo);font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .g-note{margin-top:18px;font-size:.85rem;color:rgba(245,237,220,.55)}
 
+/* ---------- Propiedades ---------- */
+.p-filters{display:flex;gap:10px;margin:30px 0 22px;flex-wrap:wrap}
+.f-btn{font-family:'Archivo',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;padding:10px 20px;border-radius:999px;border:1.5px solid var(--negro);background:transparent;color:var(--negro);cursor:pointer;transition:all .2s}
+.f-btn:hover{background:rgba(22,22,22,.08)}
+.f-btn.active{background:var(--negro);color:var(--amarillo)}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.p-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.p-grid{grid-template-columns:1fr}}
+.p-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(22,22,22,.08);display:flex;flex-direction:column}
+.p-card.hidden{display:none}
+.p-img{position:relative;cursor:pointer;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.p-img:hover img{transform:scale(1.05)}
+.p-badge{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.b-venta{background:var(--amarillo);color:var(--negro)}
+.b-renta{background:var(--negro);color:var(--amarillo)}
+.p-dest{position:absolute;top:12px;right:12px;background:var(--dorado);color:var(--negro);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.p-count{position:absolute;bottom:12px;right:12px;background:rgba(22,22,22,.75);color:var(--crema);font-size:.72rem;font-weight:600;padding:6px 11px;border-radius:999px}
+.p-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:3px;flex:1}
+.p-price{font-family:'Anton',sans-serif;font-size:1.55rem;line-height:1}
+.p-title{font-weight:700;font-size:1.05rem;margin-top:7px}
+.p-city{opacity:.65;font-size:.92rem}
+.p-addr{opacity:.65;font-size:.92rem}
+.p-actions{display:flex;gap:10px;margin-top:16px}
+.p-btn{flex:1;text-align:center;text-decoration:none;font-family:'Archivo',sans-serif;font-weight:700;font-size:.88rem;padding:12px 10px;border-radius:999px;cursor:pointer;transition:all .2s}
+.p-btn-line{border:1.5px solid var(--negro);background:transparent;color:var(--negro)}
+.p-btn-line:hover{background:var(--negro);color:var(--amarillo)}
+.p-btn-wa{border:1.5px solid var(--negro);background:var(--negro);color:var(--crema)}
+.p-btn-wa:hover{color:var(--amarillo)}
+
 /* ---------- Servicios ---------- */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 @media(max-width:880px){.svc-grid{grid-template-columns:1fr}}
@@ -175,6 +205,7 @@ footer img{height:38px;width:auto}
   </a>
   <nav>
     <a href="#propiedad">Propiedad destacada</a>
+    <a href="#propiedades">Propiedades</a>
     <a href="#servicios">Servicios</a>
     <a href="#beatriz">Beatriz</a>
     <a class="btn-wa" href="https://wa.me/522291109518?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios%20inmobiliarios." target="_blank" rel="noopener">WhatsApp</a>
@@ -249,10 +280,145 @@ footer img{height:38px;width:auto}
   </div>
 </section>
 
+<!-- PROPIEDADES -->
+<section id="propiedades" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">04</span><h2>Propiedades</h2></div>
+    <p class="sec-sub reveal">El portafolio activo de EDV en Inmuebles24, con fotos reales de cada propiedad. Toca una tarjeta para recorrerla completa o pregunta directo por WhatsApp.</p>
+    <div class="p-filters reveal">
+      <button class="f-btn active" data-f="all">Todas</button>
+      <button class="f-btn" data-f="venta">En venta</button>
+      <button class="f-btn" data-f="renta">En renta</button>
+    </div>
+    <div class="p-grid">
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151113286')"><img loading="lazy" src="assets/props/151113286/02.jpg" alt="Casa en Lomas Diamante, Alvarado, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">10 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$6,500,000 MXN</div>
+          <div class="p-title">Casa en Lomas Diamante</div>
+          <div class="p-city">Alvarado, Veracruz</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151113286')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Casa%20en%20Lomas%20Diamante%2C%20Alvarado%2C%20Veracruz%20%28%246%2C500%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151534073')"><img loading="lazy" src="assets/props/151534073/02.jpg" alt="Casa en La Tampiquera, Boca del Río, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">18 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$5,600,000 MXN</div>
+          <div class="p-title">Casa en La Tampiquera</div>
+          <div class="p-city">Boca del Río, Veracruz</div><div class='p-addr'>Calle Loma Bonita</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151534073')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Casa%20en%20La%20Tampiquera%2C%20Boca%20del%20R%C3%ADo%2C%20Veracruz%20%28%245%2C600%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151563028')"><img loading="lazy" src="assets/web/casa-terraza.jpg" alt="Casa en Puerta de Hierro, Villahermosa, Tabasco"><span class="p-badge b-venta">En venta</span><span class='p-dest'>Destacada</span><span class="p-count">13 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$4,850,000 MXN</div>
+          <div class="p-title">Casa en Puerta de Hierro</div>
+          <div class="p-city">Villahermosa, Tabasco</div><div class='p-addr'>Cedros 53</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151563028')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Casa%20en%20Puerta%20de%20Hierro%2C%20Villahermosa%2C%20Tabasco%20%28%244%2C850%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151326305')"><img loading="lazy" src="assets/props/151326305/01.jpg" alt="Casa en Las Olas Residencial, Alvarado, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">17 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$4,700,000 MXN</div>
+          <div class="p-title">Casa en Las Olas Residencial</div>
+          <div class="p-city">Alvarado, Veracruz</div><div class='p-addr'>Cresta 23</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151326305')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Casa%20en%20Las%20Olas%20Residencial%2C%20Alvarado%2C%20Veracruz%20%28%244%2C700%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151684968')"><img loading="lazy" src="assets/props/151684968/02.jpg" alt="Departamento en Fracc. Las Palmas, Medellín, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">10 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$3,600,000 MXN</div>
+          <div class="p-title">Departamento en Fracc. Las Palmas</div>
+          <div class="p-city">Medellín, Veracruz</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151684968')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Departamento%20en%20Fracc.%20Las%20Palmas%2C%20Medell%C3%ADn%2C%20Veracruz%20%28%243%2C600%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151468228')"><img loading="lazy" src="assets/props/151468228/01.jpg" alt="Casa en Playa Dorada, Alvarado, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">13 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$2,350,000 MXN</div>
+          <div class="p-title">Casa en Playa Dorada</div>
+          <div class="p-city">Alvarado, Veracruz</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151468228')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Casa%20en%20Playa%20Dorada%2C%20Alvarado%2C%20Veracruz%20%28%242%2C350%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="venta">
+        <div class="p-img" onclick="openProp('151534844')"><img loading="lazy" src="assets/props/151534844/01.jpg" alt="Departamento en Col. Ignacio Zaragoza, Boca del Río, Veracruz"><span class="p-badge b-venta">En venta</span><span class="p-count">15 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$2,290,000 MXN</div>
+          <div class="p-title">Departamento en Col. Ignacio Zaragoza</div>
+          <div class="p-city">Boca del Río, Veracruz</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151534844')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Departamento%20en%20Col.%20Ignacio%20Zaragoza%2C%20Boca%20del%20R%C3%ADo%2C%20Veracruz%20%28%242%2C290%2C000%20MXN%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="renta">
+        <div class="p-img" onclick="openProp('151113056')"><img loading="lazy" src="assets/props/151113056/01.jpg" alt="Local comercial en Boca del Río Centro, Boca del Río, Veracruz"><span class="p-badge b-renta">En renta</span><span class="p-count">10 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$50,000 MXN/mes</div>
+          <div class="p-title">Local comercial en Boca del Río Centro</div>
+          <div class="p-city">Boca del Río, Veracruz</div><div class='p-addr'>Ignacio Allende 601</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151113056')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Local%20comercial%20en%20Boca%20del%20R%C3%ADo%20Centro%2C%20Boca%20del%20R%C3%ADo%2C%20Veracruz%20%28%2450%2C000%20MXN/mes%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="renta">
+        <div class="p-img" onclick="openProp('151319740')"><img loading="lazy" src="assets/props/151319740/01.jpg" alt="Departamento en Fracc. Las Palmas, Medellín, Veracruz"><span class="p-badge b-renta">En renta</span><span class="p-count">11 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$15,000 MXN/mes</div>
+          <div class="p-title">Departamento en Fracc. Las Palmas</div>
+          <div class="p-city">Medellín, Veracruz</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151319740')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Departamento%20en%20Fracc.%20Las%20Palmas%2C%20Medell%C3%ADn%2C%20Veracruz%20%28%2415%2C000%20MXN/mes%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+      <article class="p-card reveal" data-op="renta">
+        <div class="p-img" onclick="openProp('151115433')"><img loading="lazy" src="assets/props/151115433/01.jpg" alt="Departamento en La Tampiquera, Boca del Río, Veracruz"><span class="p-badge b-renta">En renta</span><span class="p-count">9 fotos</span></div>
+        <div class="p-body">
+          <div class="p-price">$12,900 MXN/mes</div>
+          <div class="p-title">Departamento en La Tampiquera</div>
+          <div class="p-city">Boca del Río, Veracruz</div><div class='p-addr'>Calle Agua Dulce 529</div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-line" onclick="openProp('151115433')">Ver fotos</button>
+            <a class="p-btn p-btn-wa" href="https://wa.me/522291109518?text=Hola%20Beatriz%2C%20me%20interesa%20esta%20propiedad%20de%20su%20p%C3%A1gina%3A%20Departamento%20en%20La%20Tampiquera%2C%20Boca%20del%20R%C3%ADo%2C%20Veracruz%20%28%2412%2C900%20MXN/mes%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Me interesa</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICIOS -->
 <section id="servicios">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">03</span><h2>Servicios</h2></div>
+    <div class="sec-head reveal"><span class="num">05</span><h2>Servicios</h2></div>
     <p class="sec-sub reveal">Un solo lugar para todo el ciclo de tu propiedad: saber cuánto vale, venderla o comprarla bien, y mantenerla administrada sin preocupaciones.</p>
     <div class="svc-grid">
       <article class="svc reveal">
@@ -363,14 +529,33 @@ var FOTOS=[
 
 /* Lightbox */
 var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), cur=0;
-function openLb(i){ cur=i; renderLb(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function openLb(i){ LB_LIST=null; cur=i; renderLb(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
 function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
-function renderLb(){ var f=FOTOS[cur]; lbImg.src=f.src; lbImg.alt=f.cap; lbCap.textContent=f.cap+(f.staged?' · Ambientación virtual':'')+' — '+(cur+1)+' / '+FOTOS.length; }
+function renderLb(){ var list=LB_LIST||FOTOS; var f=list[cur]; lbImg.src=f.src; lbImg.alt=f.cap; lbCap.textContent=f.cap+(f.staged?' · Ambientación virtual':'')+' — '+(cur+1)+' / '+list.length; }
 document.getElementById('lb-close').addEventListener('click',closeLb);
-document.getElementById('lb-prev').addEventListener('click',function(){ cur=(cur-1+FOTOS.length)%FOTOS.length; renderLb(); });
-document.getElementById('lb-next').addEventListener('click',function(){ cur=(cur+1)%FOTOS.length; renderLb(); });
+document.getElementById('lb-prev').addEventListener('click',function(){ var n=(LB_LIST||FOTOS).length; cur=(cur-1+n)%n; renderLb(); });
+document.getElementById('lb-next').addEventListener('click',function(){ var n=(LB_LIST||FOTOS).length; cur=(cur+1)%n; renderLb(); });
 lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
 document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open'))return; if(e.key==='Escape')closeLb(); if(e.key==='ArrowLeft')document.getElementById('lb-prev').click(); if(e.key==='ArrowRight')document.getElementById('lb-next').click(); });
+
+/* Propiedades: datos y galerías por propiedad */
+var PROPS={"151113286": {"cap": "Casa en Lomas Diamante · Alvarado, Veracruz", "fotos": ["assets/props/151113286/01.jpg", "assets/props/151113286/02.jpg", "assets/props/151113286/03.jpg", "assets/props/151113286/04.jpg", "assets/props/151113286/05.jpg", "assets/props/151113286/06.jpg", "assets/props/151113286/07.jpg", "assets/props/151113286/08.jpg", "assets/props/151113286/09.jpg", "assets/props/151113286/10.jpg"]}, "151534073": {"cap": "Casa en La Tampiquera · Boca del Río, Veracruz", "fotos": ["assets/props/151534073/01.jpg", "assets/props/151534073/02.jpg", "assets/props/151534073/03.jpg", "assets/props/151534073/04.jpg", "assets/props/151534073/05.jpg", "assets/props/151534073/06.jpg", "assets/props/151534073/07.jpg", "assets/props/151534073/08.jpg", "assets/props/151534073/09.jpg", "assets/props/151534073/10.jpg", "assets/props/151534073/11.jpg", "assets/props/151534073/12.jpg", "assets/props/151534073/13.jpg", "assets/props/151534073/14.jpg", "assets/props/151534073/15.jpg", "assets/props/151534073/16.jpg", "assets/props/151534073/17.jpg", "assets/props/151534073/18.jpg"]}, "151563028": {"cap": "Casa en Puerta de Hierro · Villahermosa, Tabasco", "fotos": ["assets/props/151563028/01.jpg", "assets/props/151563028/02.jpg", "assets/props/151563028/03.jpg", "assets/props/151563028/04.jpg", "assets/props/151563028/05.jpg", "assets/props/151563028/06.jpg", "assets/props/151563028/07.jpg", "assets/props/151563028/08.jpg", "assets/props/151563028/09.jpg", "assets/props/151563028/10.jpg", "assets/props/151563028/11.jpg", "assets/props/151563028/12.jpg", "assets/props/151563028/13.jpg"]}, "151326305": {"cap": "Casa en Las Olas Residencial · Alvarado, Veracruz", "fotos": ["assets/props/151326305/01.jpg", "assets/props/151326305/02.jpg", "assets/props/151326305/03.jpg", "assets/props/151326305/04.jpg", "assets/props/151326305/05.jpg", "assets/props/151326305/06.jpg", "assets/props/151326305/07.jpg", "assets/props/151326305/08.jpg", "assets/props/151326305/09.jpg", "assets/props/151326305/10.jpg", "assets/props/151326305/11.jpg", "assets/props/151326305/12.jpg", "assets/props/151326305/13.jpg", "assets/props/151326305/14.jpg", "assets/props/151326305/15.jpg", "assets/props/151326305/16.jpg", "assets/props/151326305/17.jpg"]}, "151684968": {"cap": "Departamento en Fracc. Las Palmas · Medellín, Veracruz", "fotos": ["assets/props/151684968/01.jpg", "assets/props/151684968/02.jpg", "assets/props/151684968/03.jpg", "assets/props/151684968/04.jpg", "assets/props/151684968/05.jpg", "assets/props/151684968/06.jpg", "assets/props/151684968/07.jpg", "assets/props/151684968/08.jpg", "assets/props/151684968/09.jpg", "assets/props/151684968/10.jpg"]}, "151468228": {"cap": "Casa en Playa Dorada · Alvarado, Veracruz", "fotos": ["assets/props/151468228/01.jpg", "assets/props/151468228/02.jpg", "assets/props/151468228/03.jpg", "assets/props/151468228/04.jpg", "assets/props/151468228/05.jpg", "assets/props/151468228/06.jpg", "assets/props/151468228/07.jpg", "assets/props/151468228/08.jpg", "assets/props/151468228/09.jpg", "assets/props/151468228/10.jpg", "assets/props/151468228/11.jpg", "assets/props/151468228/12.jpg", "assets/props/151468228/13.jpg"]}, "151534844": {"cap": "Departamento en Col. Ignacio Zaragoza · Boca del Río, Veracruz", "fotos": ["assets/props/151534844/01.jpg", "assets/props/151534844/02.jpg", "assets/props/151534844/03.jpg", "assets/props/151534844/04.jpg", "assets/props/151534844/05.jpg", "assets/props/151534844/06.jpg", "assets/props/151534844/07.jpg", "assets/props/151534844/08.jpg", "assets/props/151534844/09.jpg", "assets/props/151534844/10.jpg", "assets/props/151534844/11.jpg", "assets/props/151534844/12.jpg", "assets/props/151534844/13.jpg", "assets/props/151534844/14.jpg", "assets/props/151534844/15.jpg"]}, "151113056": {"cap": "Local comercial en Boca del Río Centro · Boca del Río, Veracruz", "fotos": ["assets/props/151113056/01.jpg", "assets/props/151113056/02.jpg", "assets/props/151113056/03.jpg", "assets/props/151113056/04.jpg", "assets/props/151113056/05.jpg", "assets/props/151113056/06.jpg", "assets/props/151113056/07.jpg", "assets/props/151113056/08.jpg", "assets/props/151113056/09.jpg", "assets/props/151113056/10.jpg"]}, "151319740": {"cap": "Departamento en Fracc. Las Palmas · Medellín, Veracruz", "fotos": ["assets/props/151319740/01.jpg", "assets/props/151319740/02.jpg", "assets/props/151319740/03.jpg", "assets/props/151319740/04.jpg", "assets/props/151319740/05.jpg", "assets/props/151319740/06.jpg", "assets/props/151319740/07.jpg", "assets/props/151319740/08.jpg", "assets/props/151319740/09.jpg", "assets/props/151319740/10.jpg", "assets/props/151319740/11.jpg"]}, "151115433": {"cap": "Departamento en La Tampiquera · Boca del Río, Veracruz", "fotos": ["assets/props/151115433/01.jpg", "assets/props/151115433/02.jpg", "assets/props/151115433/03.jpg", "assets/props/151115433/04.jpg", "assets/props/151115433/05.jpg", "assets/props/151115433/06.jpg", "assets/props/151115433/07.jpg", "assets/props/151115433/08.jpg", "assets/props/151115433/09.jpg"]}};
+var LB_LIST=null;
+function openProp(pid){
+  var p=PROPS[pid]; if(!p) return;
+  LB_LIST=p.fotos.map(function(src){ return {src:src, cap:p.cap}; });
+  cur=0; renderLb(); lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+document.querySelectorAll('.f-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.f-btn').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.p-card').forEach(function(c){
+      c.classList.toggle('hidden', f!=='all' && c.getAttribute('data-op')!==f);
+    });
+  });
+});
 
 /* Revelado al hacer scroll */
 (function(){
